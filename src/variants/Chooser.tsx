@@ -145,9 +145,44 @@ const Wrap = styled.main`
     &:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: inset 0 0 0 4px rgba(233, 180, 76, 0.3), 0 8px 0 rgba(0, 0, 0, 0.45), 0 22px 40px rgba(0, 0, 0, 0.55), 0 0 34px rgba(233, 180, 76, 0.35); }
   }
 
+  /* Phones (most visitors): both doors on the first screen, art on the left, a thumb-sized card each. */
   @media (max-width: 560px) {
-    ul { grid-template-columns: 1fr; }
-    .item { min-height: 0; }
+    place-items: start center;
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 16px calc(20px + env(safe-area-inset-bottom, 0px));
+
+    .top img { width: 48px; height: 48px; }
+    .top strong { font-size: 16px; }
+    .top span { font-size: 13px; line-height: 1.35; }
+    .lang { min-width: 44px; min-height: 40px; }
+
+    h1 { margin: 22px 0 6px; font-size: clamp(24px, 7.4vw, 30px); }
+    .hint { font-size: 14.5px; }
+
+    ul { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+    .item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-areas: 'art kicker' 'art title' 'art desc' 'go go';
+      column-gap: 16px;
+      align-items: start;
+      min-height: 0;
+      padding: 16px 16px 14px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .item:active { transform: scale(0.985); }
+    .kicker { grid-area: kicker; font-size: 10.5px; }
+    .item b { grid-area: title; margin-top: 4px; }
+    .item small { grid-area: desc; margin: 3px 0 0; }
+    .go { grid-area: go; margin-top: 14px; padding-top: 11px; }
+
+    .classic .sheet { grid-area: art; margin: 2px 0 0; width: 52px; padding: 9px 8px; }
+    .classic b { font-size: 21px; }
+
+    .tale .hero { grid-area: art; width: 64px; height: 64px; margin: 0 -2px 0 -4px; align-self: center; }
+    .tale b { font-size: 23px; }
+    .tale small { margin: 3px 0 0; font-size: 14px; }
+    .tale .go { justify-self: stretch; text-align: center; padding: 11px 14px 12px; }
+    .tale .star:nth-of-type(3) { top: 70px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .tale .hero, .tale .star { animation: none; }

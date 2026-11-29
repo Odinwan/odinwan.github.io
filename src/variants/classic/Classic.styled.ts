@@ -1,11 +1,13 @@
 import styled, { createGlobalStyle } from 'styled-components';
-import VariantSwitcher from '../VariantSwitcher';
 
 const SERIF = "'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif";
 const SANS = "'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif";
 
 /** Below this the sheet goes edge-to-edge and the two columns collapse. Screen only: an A4 page is ~690px wide. */
 const PHONE = 'screen and (max-width: 760px)';
+
+/** Where the page tools move into the app's menu strip: narrow screens and phones on their side. */
+export const ONE_BAR = '(max-width: 760px), (max-height: 500px) and (pointer: coarse)';
 
 /**
  * The app shell locks the document to one viewport (`height: 100%`, `overflow: hidden`),
@@ -29,10 +31,115 @@ export const PrintReset = createGlobalStyle`
   }
 `;
 
-export const Switcher = styled(VariantSwitcher)`
-  font-size: 13px;
+/**
+ * Phones: language and PDF live at the end of the app's menu strip (portalled out of
+ * the page), so the sheet gets the screen height a second toolbar would take.
+ */
+export const BarTools = styled.div`
+  --paper: #ffffff;
+  --ink: #1b1a18;
+  --muted: #615e57;
+  --faint: #8b877f;
+  --rule: #cfcac0;
+  --accent: #8a2f23;
 
-  button { padding: 6px 10px; }
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-family: ${SANS};
+  font-size: 13px;
+  line-height: 1;
+
+  .ico {
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lang-toggle, .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lang-toggle:active, .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn .long { display: none; }
+
+  .dl { display: inline-flex; position: relative; }
+  .dl > .btn.primary { border-radius: 8px 0 0 8px; padding-right: 9px; }
+
+  .more { display: flex; }
+  .more > summary {
+    list-style: none;
+    min-width: 32px;
+    padding: 0 8px;
+    border-radius: 0 8px 8px 0;
+    border-left-color: rgba(255, 255, 255, 0.22);
+  }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more .chev { transition: transform 0.15s ease; }
+  .more[open] > summary { background: #000; }
+  .more[open] .chev { transform: rotate(180deg); }
+
+  .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 30;
+    width: max-content;
+    max-width: calc(100vw - 20px);
+    padding: 6px;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: 0 1px 2px rgba(27, 26, 24, 0.06), 0 16px 32px -8px rgba(27, 26, 24, 0.3);
+
+    p {
+      padding: 8px 12px 6px;
+      color: var(--muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 46px;
+      padding: 0 12px;
+      border-radius: 8px;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    a span { color: var(--faint); font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; }
+    a:active { background: #f3f1ec; }
+  }
 `;
 
 export const Root = styled.div`
@@ -729,6 +836,8 @@ export const Root = styled.div`
   @media ${PHONE} {
     --gap: 0;
 
+    scroll-padding-top: 12px;
+
     .toolbar { gap: 6px; padding: 6px 12px 8px; }
     .toolbar > nav { flex: 1 1 100%; }
     .tools { flex: 1 1 100%; margin-left: 0; }
@@ -744,14 +853,59 @@ export const Root = styled.div`
       font-size: 15px;
     }
 
-    .head { align-items: flex-start; gap: 16px; padding-bottom: 1.8rem; }
+    /* Name and role beside the photo, the contacts across the full width under both. */
+    .head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 0 16px;
+      padding-bottom: 1.8rem;
+    }
+    .head-text { display: contents; }
+    .head h1, .head .tagline { grid-column: 1; }
+    .head .photo { grid-column: 2; grid-row: 1 / span 2; }
+    .head .contacts { grid-column: 1 / -1; }
     h1 { font-size: 2.2em; }
     .photo { width: 4.6rem; height: 4.6rem; box-shadow: 0 0 0 1px var(--rule); }
     .tagline { margin-top: 0.7em; }
     .role { flex-basis: 100%; }
-    /* The photo only sits beside the name; the contacts use the full width below it. */
-    .contacts { display: flex; flex-direction: column; gap: 0.35em; }
-    .contacts .k { flex-basis: 7.2em; }
+    /* The photo only sits beside the name; the contacts use the full width below it,
+       one thumb-sized row each, the whole row is the link. */
+    .contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1.3em;
+      border-top: 1px solid #ece9e3;
+      font-size: 1em;
+    }
+    .contacts li { position: relative; align-items: center; min-height: 48px; border-bottom: 1px solid #ece9e3; }
+    .contacts li:last-child { border-bottom: 0; }
+    .contacts .k { flex-basis: 6.4em; font-size: 0.7em; }
+    .contacts a {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 22px 12px 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    /* Stretch the tap target over the label too. */
+    .contacts a::before { content: ''; position: absolute; inset: 0; }
+    .contacts li::after, .contact-line li::after {
+      content: '';
+      position: absolute;
+      right: 4px;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-top: 1.5px solid var(--faint);
+      border-right: 1.5px solid var(--faint);
+      transform: translateY(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+    .contacts li:active, .contact-line li:active { background: #f6f4f0; }
 
     section { padding: 1.7rem 0; }
     .split, .row { display: block; }
@@ -771,7 +925,33 @@ export const Root = styled.div`
     .facts-list .row + .row { margin-top: 0.8em; }
     .facts { flex-direction: column; gap: 0.15em; }
 
-    .top { right: 14px; bottom: 14px; }
+    .contact-line {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1em;
+      border-top: 1px solid #ece9e3;
+    }
+    .contact-line li { position: relative; border-bottom: 1px solid #ece9e3; }
+    .contact-line a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 22px 0 0;
+      text-decoration: none;
+    }
+
+    .versions { flex-direction: column; align-items: stretch; gap: 0.2em; }
+    .versions > a, .versions .alt a { display: inline-block; padding: 0.55em 0; }
+    .versions .alt a { margin-left: 0; margin-right: 1.2em; }
+
+    .paper { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+    .top {
+      right: max(14px, env(safe-area-inset-right, 0px));
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      width: 44px;
+      height: 44px;
+    }
   }
 
   /* Bigger targets for a thumb. */

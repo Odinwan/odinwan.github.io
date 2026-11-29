@@ -11,9 +11,22 @@ export type VariantId = (typeof VARIANTS)[number]['id'];
 
 const isVariant = (v: string): v is VariantId => VARIANTS.some((x) => x.id === v);
 
-/** The variant lives in the hash (`#/tale`) so it works on static hosting and can be shared. */
+/** Phones (most visitors) skip the entry screen and land straight on the CV. */
+const PHONE_FIRST: VariantId = 'classic';
+const isPhone = () => window.matchMedia('(max-width: 760px), (max-height: 500px) and (pointer: coarse)').matches;
+
+/**
+ * The variant lives in the hash (`#/tale`) so it works on static hosting and can be shared.
+ * A bare URL (no hash at all) opens the classic CV on a phone; `#/` is the entry screen
+ * everywhere, so "All designs" still reaches it.
+ */
 const read = (): VariantId | null => {
-  const v = window.location.hash.replace(/^#\/?/, '');
+  const hash = window.location.hash;
+  if (!hash && isPhone()) {
+    window.history.replaceState(null, '', `#/${PHONE_FIRST}`);
+    return PHONE_FIRST;
+  }
+  const v = hash.replace(/^#\/?/, '');
   return isVariant(v) ? v : null;
 };
 

@@ -14,6 +14,7 @@ export const strings: Record<Lang, {
   pdfShort: string;
   moreCv: string;
   language: string;
+  switchTo: string;
   sections: string;
   toolbar: string;
   photoAlt: string;
@@ -33,6 +34,7 @@ export const strings: Record<Lang, {
     pdfShort: 'PDF',
     moreCv: 'Other CV versions',
     language: 'Language',
+    switchTo: 'Читать по-русски',
     sections: 'Sections',
     toolbar: 'Page tools',
     photoAlt: 'Portrait of Vladislav Cupnii',
@@ -52,6 +54,7 @@ export const strings: Record<Lang, {
     pdfShort: 'PDF',
     moreCv: 'Другие версии резюме',
     language: 'Язык',
+    switchTo: 'Read in English',
     sections: 'Разделы',
     toolbar: 'Инструменты страницы',
     photoAlt: 'Портрет: Владислав Купный',

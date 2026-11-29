@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import styled from 'styled-components';
 import VariantSwitcher from './VariantSwitcher';
 import { VariantId } from './variants';
@@ -27,12 +27,27 @@ const Frame = styled.div`
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
     height: var(--app-bar);
     padding: env(safe-area-inset-top, 0px) 8px 0;
     border-bottom: 1px solid var(--bar-line);
     background: var(--bar-bg);
     color: var(--bar-fg);
     font-family: ${({ theme }) => theme.fonts.sans};
+  }
+
+  /* A design can put its own tools here (see useBarSlot); then the menu moves to the left. */
+  .app-bar-tools { display: none; }
+  .app-bar-tools:not(:empty) {
+    display: flex;
+    align-items: center;
+    flex: none;
+    margin-left: auto;
+  }
+  .app-bar:has(.app-bar-tools:not(:empty)) {
+    justify-content: flex-start;
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
   }
 
   .app-view {
@@ -47,19 +62,58 @@ const Frame = styled.div`
     display: block;
     --app-h: auto;
     .app-bar { display: none; }
-    .app-view { height: auto; overflow: visible; }
+    /* A design can put its own tools here (see useBarSlot); then the menu moves to the left. */
+  .app-bar-tools { display: none; }
+  .app-bar-tools:not(:empty) {
+    display: flex;
+    align-items: center;
+    flex: none;
+    margin-left: auto;
+  }
+  .app-bar:has(.app-bar-tools:not(:empty)) {
+    justify-content: flex-start;
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(10px, env(safe-area-inset-right, 0px));
+  }
+
+  .app-view { height: auto; overflow: visible; }
   }
 `;
+
+const BarSlot = createContext<HTMLElement | null>(null);
+
+/**
+ * The spot at the right end of the menu strip. On phones a design portals its own
+ * tools (language, PDF) there instead of stacking a second bar under the menu.
+ */
+export const useBarSlot = (): HTMLElement | null => useContext(BarSlot);
+
+/** True while the media query matches; follows rotation and window resizing. */
+export const useMedia = (query: string): boolean => {
+  const [match, setMatch] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(query);
+    const fn = () => setMatch(mq.matches);
+    fn();
+    mq.addEventListener('change', fn);
+    return () => mq.removeEventListener('change', fn);
+  }, [query]);
+  return match;
+};
 
 /** Wraps every design with the menu that switches between them. */
 const Shell: React.FC<React.PropsWithChildren<{ variant: VariantId }>> = ({ variant, children }) => {
   const skin = SKIN[variant];
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   return (
     <Frame style={{ '--bar-bg': skin.bg, '--bar-fg': skin.fg, '--bar-line': skin.line } as React.CSSProperties}>
       <header className="app-bar">
         <VariantSwitcher />
+        <div className="app-bar-tools" ref={setSlot} />
       </header>
-      <div className="app-view">{children}</div>
+      <BarSlot.Provider value={slot}>
+        <div className="app-view">{children}</div>
+      </BarSlot.Provider>
     </Frame>
   );
 };

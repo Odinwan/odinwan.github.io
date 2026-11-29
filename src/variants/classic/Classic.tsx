@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLanguage } from '@hooks/useLanguage';
 import { Lang, t } from '../../translations';
 import { skillGroups } from '../../data/skills';
 import { CV_AI_FIRST_URL, CV_FULLSTACK_URL, CV_URL, PHOTO_URL } from '../../data/links';
+import { useBarSlot, useMedia } from '../Shell';
 import { useFonts } from '../useFonts';
 import { strings } from './strings';
-import { PrintReset, Root, Switcher } from './Classic.styled';
+import { BarTools, ONE_BAR, PrintReset, Root } from './Classic.styled';
 
 const FONT_URL =
   'https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap';
@@ -51,6 +53,9 @@ const Classic: React.FC = () => {
   const [photoOk, setPhotoOk] = useState(true);
   const [active, setActive] = useState<SectionId>(SECTION_IDS[0]);
   const [scrolled, setScrolled] = useState(false);
+  // Phones get one strip: the design menu with language and PDF at its end, no print button.
+  const barSlot = useBarSlot();
+  const phone = useMedia(ONE_BAR) && barSlot !== null;
 
   // Track which section is being read (for the side nav) and whether "back to top" is useful.
   // The page scrolls inside the root element, not the document.
@@ -149,11 +154,54 @@ const Classic: React.FC = () => {
     if (moreRef.current) moreRef.current.open = false;
   };
 
+  const downloads = (
+    <div className="dl">
+      <a className="btn primary" href={CV_URL} download title={c.ui.downloadCv}>
+        <svg className="ico" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M3 13.5h10" />
+        </svg>
+        <span className="long">{c.ui.downloadCv}</span>
+        <span className="short" aria-hidden="true">{s.pdfShort}</span>
+      </a>
+      <details className="more" ref={moreRef}>
+        <summary className="btn primary" aria-label={s.moreCv} title={s.moreCv}>
+          <svg className="ico chev" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="m4 6.25 4 4 4-4" />
+          </svg>
+        </summary>
+        <div className="menu">
+          <p>{c.ui.otherCv}</p>
+          <a href={CV_AI_FIRST_URL} download onClick={closeMenu}>{c.ui.cvAiFirst}<span>PDF</span></a>
+          <a href={CV_FULLSTACK_URL} download onClick={closeMenu}>{c.ui.cvFullstack}<span>PDF</span></a>
+        </div>
+      </details>
+    </div>
+  );
+
+  const other: Lang = lang === 'en' ? 'ru' : 'en';
+  const phoneTools = phone && barSlot && createPortal(
+    <BarTools role="group" aria-label={s.toolbar}>
+      <button
+        type="button"
+        className="lang-toggle"
+        lang={other}
+        onClick={() => setLang(other)}
+        aria-label={s.switchTo}
+        title={s.switchTo}
+      >
+        {other.toUpperCase()}
+      </button>
+      {downloads}
+    </BarTools>,
+    barSlot,
+  );
+
   return (
     <Root ref={rootRef} lang={lang}>
       <PrintReset />
+      {phoneTools}
 
-      <div className="toolbar">
+      {!phone && <div className="toolbar">
         <span className="toolbar-name">{c.intro.name}</span>
 
         <div className="tools" role="group" aria-label={s.toolbar}>
@@ -179,29 +227,9 @@ const Classic: React.FC = () => {
             <span className="short" aria-hidden="true">{s.print}</span>
           </button>
 
-          <div className="dl">
-            <a className="btn primary" href={CV_URL} download title={c.ui.downloadCv}>
-              <svg className="ico" viewBox="0 0 16 16" aria-hidden="true">
-                <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M3 13.5h10" />
-              </svg>
-              <span className="long">{c.ui.downloadCv}</span>
-              <span className="short" aria-hidden="true">{s.pdfShort}</span>
-            </a>
-            <details className="more" ref={moreRef}>
-              <summary className="btn primary" aria-label={s.moreCv} title={s.moreCv}>
-                <svg className="ico chev" viewBox="0 0 16 16" aria-hidden="true">
-                  <path d="m4 6.25 4 4 4-4" />
-                </svg>
-              </summary>
-              <div className="menu">
-                <p>{c.ui.otherCv}</p>
-                <a href={CV_AI_FIRST_URL} download onClick={closeMenu}>{c.ui.cvAiFirst}<span>PDF</span></a>
-                <a href={CV_FULLSTACK_URL} download onClick={closeMenu}>{c.ui.cvFullstack}<span>PDF</span></a>
-              </div>
-            </details>
-          </div>
+          {downloads}
         </div>
-      </div>
+      </div>}
 
       <div className="layout">
         <nav className="toc" aria-label={s.sections}>
