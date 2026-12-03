@@ -1,7 +1,7 @@
 import React from 'react';
 import { t, type Lang } from '../../translations';
 import { skillGroups } from '../../data/skills';
-import { CV_AI_FIRST_URL, CV_FULLSTACK_URL, CV_URL } from '../../data/links';
+import { CV_AI_FIRST_URL, CV_FULLSTACK_URL, CV_LEAD_URL, CV_QA_URL, CV_URL } from '../../data/links';
 import { S } from './strings';
 import { Flourish, Tomato, type TomatoProp } from './Tomato';
 
@@ -482,6 +482,10 @@ export const buildBook = (lang: Lang): Book => {
               <a href={CV_AI_FIRST_URL} download>{c.ui.cvAiFirst} (PDF)</a>
               {' · '}
               <a href={CV_FULLSTACK_URL} download>{c.ui.cvFullstack} (PDF)</a>
+              {' · '}
+              <a href={CV_LEAD_URL} download>{c.ui.cvLead} (PDF)</a>
+              {' · '}
+              <a href={CV_QA_URL} download>{c.ui.cvQa} (PDF)</a>
             </p>
           </div>
           {onClose && (

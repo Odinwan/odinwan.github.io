@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLanguage } from '@hooks/useLanguage';
 import { Lang, t } from '../../translations';
 import { skillGroups } from '../../data/skills';
-import { CV_AI_FIRST_URL, CV_FULLSTACK_URL, CV_URL, PHOTO_URL } from '../../data/links';
+import { CV_AI_FIRST_URL, CV_FULLSTACK_URL, CV_LEAD_URL, CV_QA_URL, CV_URL, PHOTO_URL } from '../../data/links';
 import { useBarSlot, useMedia } from '../Shell';
 import { useFonts } from '../useFonts';
 import { strings } from './strings';
@@ -173,6 +173,8 @@ const Classic: React.FC = () => {
           <p>{c.ui.otherCv}</p>
           <a href={CV_AI_FIRST_URL} download onClick={closeMenu}>{c.ui.cvAiFirst}<span>PDF</span></a>
           <a href={CV_FULLSTACK_URL} download onClick={closeMenu}>{c.ui.cvFullstack}<span>PDF</span></a>
+          <a href={CV_LEAD_URL} download onClick={closeMenu}>{c.ui.cvLead}<span>PDF</span></a>
+          <a href={CV_QA_URL} download onClick={closeMenu}>{c.ui.cvQa}<span>PDF</span></a>
         </div>
       </details>
     </div>
@@ -420,6 +422,8 @@ const Classic: React.FC = () => {
                     {c.ui.otherCv}{' '}
                     <a href={CV_AI_FIRST_URL} download>{c.ui.cvAiFirst}</a>
                     <a href={CV_FULLSTACK_URL} download>{c.ui.cvFullstack}</a>
+                    <a href={CV_LEAD_URL} download>{c.ui.cvLead}</a>
+                    <a href={CV_QA_URL} download>{c.ui.cvQa}</a>
                   </span>
                 </p>
               </div>
