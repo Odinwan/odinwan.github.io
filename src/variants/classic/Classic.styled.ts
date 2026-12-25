@@ -482,8 +482,8 @@ export const Root = styled.div`
 
   .photo {
     flex-shrink: 0;
-    width: 7rem;
-    height: 7rem;
+    width: 9rem;
+    height: 9rem;
     border-radius: 50%;
     object-fit: cover;
     filter: saturate(0.9);
@@ -866,7 +866,7 @@ export const Root = styled.div`
     .head .photo { grid-column: 2; grid-row: 1 / span 2; }
     .head .contacts { grid-column: 1 / -1; }
     h1 { font-size: 2.2em; }
-    .photo { width: 4.6rem; height: 4.6rem; box-shadow: 0 0 0 1px var(--rule); }
+    .photo { width: 5.6rem; height: 5.6rem; box-shadow: 0 0 0 1px var(--rule); }
     .tagline { margin-top: 0.7em; }
     .role { flex-basis: 100%; }
     /* The photo only sits beside the name; the contacts use the full width below it,
