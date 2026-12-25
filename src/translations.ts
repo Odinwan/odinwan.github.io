@@ -52,7 +52,7 @@ export const t = {
     },
     about: {
       title: 'Who I am',
-      p1: "Senior Frontend / Fullstack Developer from Moldova. Entertainment, business software, travel, hospitality and investment platforms — from a UI library that unified an office suite and a large Next.js 16 app whose frontend I own, to an investment platform I built end to end.",
+      p1: "Senior Frontend / Fullstack Developer from Moldova. Entertainment, business software, travel, hospitality and investment platforms — from a UI library that unified an office suite and a large Next.js 16 app whose frontend I owned, to an investment platform I built end to end.",
       p2: 'Went from Bitrix developer to Technical Lead: architecture, hiring, delivery planning and infrastructure. I design the architecture and write the code myself. AI is a tool on top of that, not a substitute: Claude Code with project context, skills, subagents and MCP takes the routine, and I check what it produces with types, tests and my own review.',
       facts: [
         { lbl: 'Education', val: 'Transnistrian State University — B.Sc. Software Engineering, 2013–2017' },
@@ -67,14 +67,14 @@ export const t = {
           role: 'Senior Frontend Developer',
           company: 'Freelance / Contract (NDA)',
           note: 'Real-time entertainment platform with crypto wallets and payments',
-          period: 'May 2026 — Present',
-          current: true,
+          period: 'May 2026 — Dec 2026',
+          current: false,
           items: [
-            'Own the frontend of a Next.js 16 / React 19 app with React Compiler (60 pages, 33 API domains, 8 languages): architecture, features end to end, task breakdown on the team kanban; decide hard product questions together with the designer and agree API contracts with the backend',
-            'Rewrote the frontend twice for new product designs and reworked its architecture (API layer, state, modals, design system); now leading the third redesign. Design-system UI kit from Figma tokens, documented in Storybook with a11y checks',
+            'Owned the frontend of a Next.js 16 / React 19 app with React Compiler (60 pages, 33 API domains, 8 languages): architecture, features end to end, task breakdown on the team kanban; decided hard product questions together with the designer and agreed API contracts with the backend',
+            'Rewrote the frontend twice for new product designs and reworked its architecture (API layer, state, modals, design system); led the third redesign. Design-system UI kit from Figma tokens, documented in Storybook with a11y checks',
             'Real-time features over WebSocket and SSE, a PixiJS 8 + GSAP animation engine, EVM and Solana wallet integration',
             'Quality: wrote most of the test suite (Jest, property-based tests, Playwright e2e) and started a Playwright security suite; my own ESLint zone rules, GitLab CI → ArgoCD',
-            'Built the team’s Claude Code setup — project skills, a custom subagent and hooks for fragile files, CLAUDE.md with team norms; the design decisions and the review of everything that ships are mine',
+            'Built the team’s Claude Code setup — project skills, a custom subagent and hooks for fragile files, CLAUDE.md with team norms; the design decisions and the review of everything that shipped were mine',
           ],
         },
         {
@@ -288,7 +288,7 @@ export const t = {
     },
     about: {
       title: 'Кто я',
-      p1: 'Senior Frontend / Fullstack-разработчик из Молдовы. Развлекательные, travel, гостиничные и инвестиционные платформы, бизнес-софт — от UI-библиотеки, объединившей офисный пакет, и большого приложения на Next.js 16, за фронтенд которого я отвечаю, до инвестиционной платформы, которую построил с нуля.',
+      p1: 'Senior Frontend / Fullstack-разработчик из Молдовы. Развлекательные, travel, гостиничные и инвестиционные платформы, бизнес-софт — от UI-библиотеки, объединившей офисный пакет, и большого приложения на Next.js 16, за фронтенд которого я отвечал, до инвестиционной платформы, которую построил с нуля.',
       p2: 'Прошёл путь от Bitrix-разработчика до техлида: архитектура, найм, планирование поставки и инфраструктура. Архитектуру проектирую и код пишу сам. ИИ для меня — инструмент, а не замена: Claude Code с контекстом проекта, skills, сабагентами и MCP берёт на себя рутину, а результат я проверяю типами, тестами и собственным ревью.',
       facts: [
         { lbl: 'Образование', val: 'ПГУ им. Шевченко — бакалавр, программная инженерия, 2013–2017' },
@@ -303,14 +303,14 @@ export const t = {
           role: 'Senior Frontend Developer',
           company: 'Фриланс / контракт (NDA)',
           note: 'Realtime-развлекательная платформа с крипто-кошельками и платежами',
-          period: 'Май 2026 — н.в.',
-          current: true,
+          period: 'Май 2026 — Дек 2026',
+          current: false,
           items: [
-            'Отвечаю за фронтенд приложения на Next.js 16 / React 19 с React Compiler (60 страниц, 33 API-домена, 8 языков): архитектура, фичи целиком, нарезка задач на канбане команды; сложные решения принимаем вместе с дизайнером, контракты API согласую с бэкендом',
-            'Дважды полностью переписал фронтенд под новый дизайн продукта и переработал архитектуру (API-слой, стейт, модалки, дизайн-система); сейчас веду третий редизайн. UI-kit по токенам из Figma, документация в Storybook с a11y-проверками',
+            'Отвечал за фронтенд приложения на Next.js 16 / React 19 с React Compiler (60 страниц, 33 API-домена, 8 языков): архитектура, фичи целиком, нарезка задач на канбане команды; сложные решения принимали вместе с дизайнером, контракты API согласовывал с бэкендом',
+            'Дважды полностью переписал фронтенд под новый дизайн продукта и переработал архитектуру (API-слой, стейт, модалки, дизайн-система); вёл третий редизайн. UI-kit по токенам из Figma, документация в Storybook с a11y-проверками',
             'Realtime через WebSocket и SSE, движок анимаций на PixiJS 8 + GSAP, интеграция EVM- и Solana-кошельков',
-            'Качество: пишу бо́льшую часть тестов (Jest, property-based тесты, Playwright e2e), начал security-набор на Playwright; свои ESLint-правила зон, GitLab CI → ArgoCD',
-            'Собрал командную настройку Claude Code — project skills, свой сабагент и хуки для хрупких файлов, CLAUDE.md с нормами команды; решения по архитектуре и ревью всего, что уходит в прод, остаются за мной',
+            'Качество: написал бо́льшую часть тестов (Jest, property-based тесты, Playwright e2e), начал security-набор на Playwright; свои ESLint-правила зон, GitLab CI → ArgoCD',
+            'Собрал командную настройку Claude Code — project skills, свой сабагент и хуки для хрупких файлов, CLAUDE.md с нормами команды; решения по архитектуре и ревью всего, что уходило в прод, были за мной',
           ],
         },
         {
